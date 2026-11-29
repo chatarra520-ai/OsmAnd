@@ -1,124 +1,210 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tutorial OsmAnd: aspecto, historial, perfil y avisos de voz</title>
-<style>
-:root{
-  --fondo:#f3f6f9; --papel:#ffffff; --texto:#17212b; --suave:#51606f;
-  --acento:#0b63c9; --ruta-fondo:#e6f0fb; --linea:#d5dde6;
-  color-scheme: light;
-}
-:root[data-tema="oscuro"]{
-  --fondo:#0e141b; --papel:#161f29; --texto:#e8eef4; --suave:#a2b0bd;
-  --acento:#7db6ff; --ruta-fondo:#1b2d44; --linea:#2a3745;
-  color-scheme: dark;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{
-  background:var(--fondo); color:var(--texto);
-  font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  padding:env(safe-area-inset-top,0px) 14px calc(24px + env(safe-area-inset-bottom,0px));
-  -webkit-text-size-adjust:100%;
-}
-.titulo{
-  font-size:1.6rem; line-height:1.2; font-weight:800;
-  padding:22px 4px 14px;
-}
-.seccion{
-  background:var(--papel); border:1px solid var(--linea);
-  border-radius:14px; padding:18px 16px; margin:0 0 14px;
-}
-.subtitulo{
-  font-size:1.25rem; line-height:1.25; font-weight:750;
-  margin:0 0 12px; color:var(--acento);
-}
-.ruta{
-  background:var(--ruta-fondo); border-left:5px solid var(--acento);
-  border-radius:6px; padding:10px 12px; margin:0 0 14px;
-  font-weight:700; overflow-wrap:anywhere;
-}
-.texto p{margin:0 0 12px}
-.texto p:last-child{margin-bottom:0}
-.texto ul,.texto ol{margin:0 0 12px; padding-left:1.3em}
-.texto li{margin:0 0 8px}
-.nota{color:var(--suave); font-size:.95rem}
-</style>
-<script>
-/* Tema por hora del celular: claro de 6:00 a 17:59, oscuro el resto. */
-(function(){
-  var DIA_DESDE = 6, DIA_HASTA = 18;
-  function aplicar(){
-    var h = new Date().getHours();
-    var noche = h < DIA_DESDE || h >= DIA_HASTA;
-    document.documentElement.setAttribute('data-tema', noche ? 'oscuro' : 'claro');
-  }
-  aplicar();
-  setInterval(aplicar, 60000);
-})();
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tutorial OsmAnd: aspecto, historial, perfil y avisos de voz</title>
+  <style>
+    :root {
+      --fondo: #f3f6f9;
+      --papel: #ffffff;
+      --texto: #17212b;
+      --suave: #51606f;
+      --acento: #0b63c9;
+      --ruta-fondo: #e6f0fb;
+      --linea: #d5dde6;
+      color-scheme: light;
+    }
+
+    :root[data-tema="oscuro"] {
+      --fondo: #0e141b;
+      --papel: #161f29;
+      --texto: #e8eef4;
+      --suave: #a2b0bd;
+      --acento: #7db6ff;
+      --ruta-fondo: #1b2d44;
+      --linea: #2a3745;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0
+    }
+
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: env(safe-area-inset-top, 0px) 14px calc(24px + env(safe-area-inset-bottom, 0px));
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .titulo {
+      font-size: 1.6rem;
+      line-height: 1.2;
+      font-weight: 800;
+      padding: 22px 4px 14px;
+    }
+
+    .seccion {
+      background: var(--papel);
+      border: 1px solid var(--linea);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin: 0 0 14px;
+    }
+
+    .subtitulo {
+      font-size: 1.25rem;
+      line-height: 1.25;
+      font-weight: 750;
+      margin: 0 0 12px;
+      color: var(--acento);
+    }
+
+    .ruta {
+      background: var(--ruta-fondo);
+      border-left: 5px solid var(--acento);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 0 0 14px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .texto p {
+      margin: 0 0 12px
+    }
+
+    .texto p:last-child {
+      margin-bottom: 0
+    }
+
+    .texto ul,
+    .texto ol {
+      margin: 0 0 12px;
+      padding-left: 1.3em
+    }
+
+    .texto li {
+      margin: 0 0 8px
+    }
+
+    .nota {
+      color: var(--suave);
+      font-size: .95rem
+    }
+  </style>
+  <script>
+    /* Tema por hora del celular: claro de 6:00 a 17:59, oscuro el resto. */
+    (function () {
+      var DIA_DESDE = 6, DIA_HASTA = 18;
+      function aplicar() {
+        var h = new Date().getHours();
+        var noche = h < DIA_DESDE || h >= DIA_HASTA;
+        document.documentElement.setAttribute('data-tema', noche ? 'oscuro' : 'claro');
+      }
+      aplicar();
+      setInterval(aplicar, 60000);
+    })();
+  </script>
 </head>
+
 <body>
 
-<div class="titulo">Tutorial OsmAnd: aspecto, historial, perfil y avisos de voz</div>
+  <div class="titulo">Tutorial OsmAnd: aspecto, historial, perfil y avisos de voz</div>
 
-<div class="seccion">
-  <div class="subtitulo">Cambiar el aspecto de la aplicación</div>
-  <div class="ruta">Menú → Configurar perfil → Ajustes generales → Aspecto</div>
-  <div class="texto">
-    <p>Ahí puedes cambiar:</p>
-    <ul>
-      <li><strong>Tema:</strong> oscuro, claro o el del sistema.</li>
-      <li><strong>Orientación del mapa:</strong> norte arriba, dirección de movimiento, etc.</li>
-      <li><strong>Orientación de la pantalla:</strong> vertical, horizontal o como el celular.</li>
-    </ul>
-    <p>Los ajustes valen solo para el perfil que tengas abierto. La documentación dice que el tema se puede aplicar a un perfil o a todos a la vez, así que busca esa opción al cambiarlo.</p>
-    <p>Para cambiar el <strong>nombre, el ícono y el color del perfil</strong>:</p>
-    <div class="ruta">Menú → Configurar perfil → Aspecto del perfil</div>
-  </div>
-</div>
+  <div class="seccion">
+    <div class="subtitulo">Configurar lectura de favoritos</div>
+    <div class="ruta"> <span style="vertical-align: 15px;">Parte inferior</span>
 
-<div class="seccion">
-  <div class="subtitulo">Vaciar el historial</div>
-  <div class="ruta">Menú → Ajustes → Ajustes de OsmAnd → Historial</div>
-  <div class="texto">
-    <ol>
-      <li>Verás tres pestañas: <strong>Búsqueda</strong>, <strong>Navegación</strong> y <strong>Marcadores</strong>.</li>
-      <li>Para borrar todo, busca <strong>Borrar todo el historial</strong>.</li>
-      <li>Para borrar solo algunos, marca las casillas y toca <strong>Eliminar</strong>.</li>
-      <li>Cada pestaña tiene un interruptor para que deje de guardar historial.</li>
-    </ol>
-    <p class="nota">Por la documentación, el historial son solo esas tres categorías, así que tus favoritos (las cámaras) no deberían borrarse. No lo dice expresamente.</p>
-  </div>
-</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55.084 57.383" width="25" height="25"
+        style="transform: translatex(3px); transform: translatey(-8px); ">
+        <path
+          d="M29.132 1.808 L54.426 27.102 C55.304 27.98 55.304 29.403 54.426 30.281 L29.132 55.575 C28.254 56.453 26.83 56.453 25.953 55.575 L0.658 30.281 C-0.219 29.403 -0.219 27.98 0.658 27.102 L25.953 1.808 C26.83 0.93 28.254 0.93 29.132 1.808 Z"
+          fill="#707070" />
+        <path
+          d="M32.263 22.97 L32.263 17.746 C32.263 17.111 33.025 16.785 33.484 17.225 L42.033 25.398 C42.217 25.574 42.217 25.867 42.033 26.043 L33.484 34.216 C33.025 34.655 32.263 34.33 32.263 33.694 L32.263 28.97 L22.472 28.97 C22.026 28.97 21.665 29.331 21.665 29.777 L21.665 36.642 L15.665 36.642 L15.665 26.144 C15.665 24.391 17.086 22.97 18.839 22.97 Z"
+          fill="#ffffff" />
+      </svg> <span style="vertical-align: 15px;">Ajustes</span>
 
-<div class="seccion">
-  <div class="subtitulo">Dejar el perfil por defecto</div>
-  <div class="ruta">Menú → Ajustes → Ajustes de OsmAnd → Perfil predeterminado</div>
-  <div class="texto">
-    <p>Elige <strong>Motocicleta</strong> (o el que uses), o <strong>Último usado</strong> si quieres que recuerde el último.</p>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 169" width="25
+      " height="25" style="transform: translatex(3px); transform: translatey(-8px); ">
+        <path fill="#707070"
+          d="M78.3 13.7c-4.9.7-6.9 4.1-8.3 13.8L68.8 36l-4.4 1.9c-2.4 1.1-6.3 3.3-8.7 5l-4.4 3-7.4-2.9c-9.8-3.9-12.4-3.8-16.3.3-3.9 4.2-10.3 15-11.8 20-1.6 5.4-.4 7.7 7.2 13.7l6.5 5.2.1 10.7.1 10.7-6.9 5.2c-7.5 5.9-8.8 8.5-6.8 14.1 1.7 5.1 8.3 16.2 11.9 19.9 3.7 4 5.8 4 15.5.1l7.7-3.1 3.8 2.5c2 1.3 6 3.6 8.8 5l5.1 2.6 1.1 8.2c.7 4.4 1.5 8.7 1.8 9.5.4 1.1 4 1.4 18.4 1.4 17.7 0 17.9 0 18.4-2.3.5-2.4 2.5-14.8 2.5-15.9 0-.4 2.3-2 5.2-3.4 2.9-1.5 6.9-3.8 8.9-5.1l3.8-2.5 7.7 3.1c4.2 1.7 8.8 3.1 10.1 3.1 3 0 6.9-4 11.8-12 3.2-5.3 3.5-6.4 3.5-13.7v-7.9l-5.8-4.4-5.8-4.5V82.4l5.8-4.5 5.7-4.4.1-8.1c0-8.1 0-8.2-4.9-15.7-7.2-11-8.5-11.4-20.7-6.7l-7.7 2.9-4.4-3c-2.4-1.7-6.3-3.9-8.7-5l-4.4-1.9-1.2-8.6c-.9-6.1-1.9-9.3-3.4-11.1-2.1-2.4-2.8-2.6-13.7-2.8-6.2-.2-12.9-.1-14.6.2m23.8 56.1c6 3.1 11.3 9.3 12.9 15 5.6 20.2-11.7 38.1-32.1 33.2-4.4-1.1-6.4-2.4-10.9-6.9-3.6-3.6-6-7-6.8-9.7-5.3-18.2 6.4-34.3 24.9-34.4 5.4 0 7.7.5 12 2.8" />
+      </svg>
+      <span style="vertical-align: 15px;">Mostrar a lo largo de la ruta → favoritos</span>
+    </div>
   </div>
-</div>
 
-<div class="seccion">
-  <div class="subtitulo">Dónde se eligen los avisos de voz (calles, cruces)</div>
-  <div class="ruta">Menú → Configurar perfil → Ajustes de navegación → Indicaciones por voz</div>
-  <div class="texto">
-    <p>Toca el texto, no el interruptor. En la sección <strong>Anunciar</strong> están:</p>
-    <ul>
-      <li>Indicaciones de giros</li>
-      <li>Nombres de calles (TTS)</li>
-      <li>Número de salida</li>
-      <li>Advertencias viales</li>
-      <li>Cruces peatonales</li>
-      <li><strong>Radares de velocidad:</strong> déjalo apagado, es la base de cámaras de la app.</li>
-    </ul>
-    <p>Y más abajo, en <strong>Puntos de usuario</strong>, <strong>Favoritos cercanos</strong> (tus cámaras).</p>
-    <p class="nota">Antes de entrar a cualquiera de estos ajustes de perfil, revisa que arriba del menú diga <strong>Motocicleta</strong>: en “Ver mapa” no existen los ajustes de navegación.</p>
+  <div class="seccion">
+    <div class="subtitulo">Cambiar el aspecto de la aplicación</div>
+    <div class="ruta">Menú → Configurar perfil → Ajustes generales → Aspecto</div>
+    <div class="texto">
+      <p>Ahí puedes cambiar:</p>
+      <ul>
+        <li><strong>Tema:</strong> oscuro, claro o el del sistema.</li>
+        <li><strong>Orientación del mapa:</strong> norte arriba, dirección de movimiento, etc.</li>
+        <li><strong>Orientación de la pantalla:</strong> vertical, horizontal o como el celular.</li>
+      </ul>
+      <p>Los ajustes valen solo para el perfil que tengas abierto. La documentación dice que el tema se puede aplicar a
+        un perfil o a todos a la vez, así que busca esa opción al cambiarlo.</p>
+      <p>Para cambiar el <strong>nombre, el ícono y el color del perfil</strong>:</p>
+      <div class="ruta">Menú → Configurar perfil → Aspecto del perfil</div>
+    </div>
   </div>
-</div>
+
+  <div class="seccion">
+    <div class="subtitulo">Vaciar el historial</div>
+    <div class="ruta">Menú → Ajustes → Ajustes de OsmAnd → Historial</div>
+    <div class="texto">
+      <ol>
+        <li>Verás tres pestañas: <strong>Búsqueda</strong>, <strong>Navegación</strong> y <strong>Marcadores</strong>.
+        </li>
+        <li>Para borrar todo, busca <strong>Borrar todo el historial</strong>.</li>
+        <li>Para borrar solo algunos, marca las casillas y toca <strong>Eliminar</strong>.</li>
+        <li>Cada pestaña tiene un interruptor para que deje de guardar historial.</li>
+      </ol>
+      <p class="nota">Por la documentación, el historial son solo esas tres categorías, así que tus favoritos (las
+        cámaras) no deberían borrarse. No lo dice expresamente.</p>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="subtitulo">Dejar el perfil por defecto</div>
+    <div class="ruta">Menú → Ajustes → Ajustes de OsmAnd → Perfil predeterminado</div>
+    <div class="texto">
+      <p>Elige <strong>Motocicleta</strong> (o el que uses), o <strong>Último usado</strong> si quieres que recuerde el
+        último.</p>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="subtitulo">Dónde se eligen los avisos de voz (calles, cruces)</div>
+    <div class="ruta">Menú → Configurar perfil → Ajustes de navegación → Indicaciones por voz</div>
+    <div class="texto">
+      <p>Toca el texto, no el interruptor. En la sección <strong>Anunciar</strong> están:</p>
+      <ul>
+        <li>Indicaciones de giros</li>
+        <li>Nombres de calles (TTS)</li>
+        <li>Número de salida</li>
+        <li>Advertencias viales</li>
+        <li>Cruces peatonales</li>
+        <li><strong>Radares de velocidad:</strong> déjalo apagado, es la base de cámaras de la app.</li>
+      </ul>
+      <p>Y más abajo, en <strong>Puntos de usuario</strong>, <strong>Favoritos cercanos</strong> (tus cámaras).</p>
+      <p class="nota">Antes de entrar a cualquiera de estos ajustes de perfil, revisa que arriba del menú diga
+        <strong>Motocicleta</strong>: en “Ver mapa” no existen los ajustes de navegación.
+      </p>
+    </div>
+  </div>
 
 </body>
+
 </html>
