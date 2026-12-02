@@ -140,18 +140,31 @@
     }
   </style>
   <script>
-    /* Tema por hora del celular: claro de 6:00 a 17:59, oscuro el resto. */
+    /* Claro de 6:00 a 17:59; oscuro el resto. */
     (function () {
       var DIA_DESDE = 6, DIA_HASTA = 18;
+
       function aplicar() {
         var h = new Date().getHours();
         var noche = h < DIA_DESDE || h >= DIA_HASTA;
-        document.documentElement.setAttribute('data-tema', noche ? 'oscuro' : 'claro');
+        var tema = noche ? 'oscuro' : 'claro';
+
+        document.documentElement.setAttribute('data-tema', tema);
+
+        document.querySelectorAll('.imagen-tema').forEach(function (imagen) {
+          var nuevaRuta = noche ? imagen.dataset.noche : imagen.dataset.dia;
+
+          if (nuevaRuta && imagen.getAttribute('src') !== nuevaRuta) {
+            imagen.setAttribute('src', nuevaRuta);
+          }
+        });
       }
+
       aplicar();
       setInterval(aplicar, 60000);
     })();
   </script>
+
 </head>
 
 <body>
@@ -198,7 +211,7 @@
   <div class="seccion" id="defecto">
     <div class="subtitulo">Perfil</div>
     <div class="subtitulo2">
-      <img src="bulletD.svg" data-dia="bulletD.svg" data-noche="bulletN.svg" alt="">Crear Perfil
+      <img class="imagen-tema" src="bulletD.svg" data-dia="bulletD.svg" data-noche="bulletD.svg">Crear Perfil
     </div>
     <div class="ruta">
       <img src="menu.svg" width="48" height="45" alt=""><span class="stilo">Menú → Ajustes → +Nuevo perfil (abajo)
@@ -212,8 +225,8 @@
         <li> Aplicar</li>
       </ul>
     </div>
-    <div class="subtitulo2">
-      <img src="bulletD.svg" data-dia="bulletD.svg" data-noche="bulletN.svg" alt="">Dejar el perfil por defecto >
+    <div class="subtitulo2"> <img class="imagen-tema" src="bulletD.svg" data-dia="bulletD.svg" data-noche="bulletD.svg">
+      Dejar el perfil por defecto >
     </div>
     <div class="ruta">
       <img src="menu.svg" width="48" height="45" alt=""><span class="stilo">Menú → Ajustes → Ajustes de OsmAnd → Perfil
