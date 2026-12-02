@@ -12,6 +12,7 @@
       --texto: #17212b;
       --suave: #51606f;
       --acento: #0b63c9;
+      --acentosub: #0a9164;
       --ruta-fondo: #e6f0fb;
       --linea: #d5dde6;
       color-scheme: light;
@@ -23,6 +24,7 @@
       --texto: #e8eef4;
       --suave: #a2b0bd;
       --acento: #7db6ff;
+      --acentosub: #679ad4;
       --ruta-fondo: #1b2d44;
       --linea: #2a3745;
       color-scheme: dark;
@@ -68,6 +70,20 @@
       color: var(--acento);
     }
 
+    .subtitulo2 {
+      font-size: 1.1rem;
+      line-height: 1.25;
+      font-weight: 750;
+      margin: 0 0 12px;
+      color: var(--acentosub);
+    }
+
+    .subtitulo2 img {
+      height: 20px;
+      vertical-align: -3px;
+      padding: 0 10px 0 0px;
+    }
+
     .ruta {
       background: var(--ruta-fondo);
       border-left: 5px solid var(--acento);
@@ -82,6 +98,8 @@
       vertical-align: 13px;
       padding: 0 0 0 10px
     }
+
+
 
     .texto p {
       margin: 0 0 12px
@@ -107,14 +125,14 @@
     }
 
     .menu:link {
-      color: #ffffff;
+      color: var(--texto);
       text-decoration: none;
       text-underline-offset: 3px;
       transition: color 0.2s ease;
     }
 
     .menu:visited {
-      color: #ffffff;
+      color: var(--texto);
     }
 
     .menu:hover {
@@ -137,17 +155,20 @@
 </head>
 
 <body>
-
   <div class="titulo">Tutorial OsmAnd:</div>
   <ul>
     <li> <a href="#favoritos" class="menu">Favoritos al iniciar ruta >></a></li>
-    <li> <a href="#lectura" class="menu">Configurar lectura de favoritos>></a></li>
-    <li> <a href="#perfil" class="menu">Cambiar el aspecto de la aplicación >></a></li>
-    <li> <a href="#historial" class="menu">Borrar historial>></a></li>
-    <li> <a href="#defecto" class="menu">Dejar el perfil por defecto>></a></li>
+    <li> <a href="#defecto" class="menu">Crear perfil >></a></li>
+    <li> <a href="#defecto" class="menu">Dejar el perfil por defecto >></a></li>
     <li> <a href="#vox" class="menu">Dónde se eligen los avisos de voz >></a></li>
+    <li> <a href="#perfil" class="menu">Cambiar el aspecto de la aplicación >></a></li>
+    <li> <a href="#lectura" class="menu">Configurar lectura de favoritos>></a></li>
+    <li> <a href="#historial" class="menu">Borrar historial>></a></li>
+    <li> <a href="#mapa" class="menu">Mapas >></a></li>
+    <li> <a href="#apagar" class="menu">Apagar icono perfil >></a></li>
   </ul>
 
+  <!-- //////////////////////////////////////////////////////////////////////////////////////// -->
 
   <div class="seccion" id="favoritos">
     <div class="subtitulo">Favoritos al iniciar ruta</div>
@@ -164,7 +185,7 @@
       </svg> <span style="vertical-align: 15px;">Ajustes</span>
 
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 169" width="25
-      " height="25" style="transform: translatex(3px); transform: translatey(-8px); ">
+        " height="25" style="transform: translatex(3px); transform: translatey(-8px); ">
         <path fill="#707070"
           d="M78.3 13.7c-4.9.7-6.9 4.1-8.3 13.8L68.8 36l-4.4 1.9c-2.4 1.1-6.3 3.3-8.7 5l-4.4 3-7.4-2.9c-9.8-3.9-12.4-3.8-16.3.3-3.9 4.2-10.3 15-11.8 20-1.6 5.4-.4 7.7 7.2 13.7l6.5 5.2.1 10.7.1 10.7-6.9 5.2c-7.5 5.9-8.8 8.5-6.8 14.1 1.7 5.1 8.3 16.2 11.9 19.9 3.7 4 5.8 4 15.5.1l7.7-3.1 3.8 2.5c2 1.3 6 3.6 8.8 5l5.1 2.6 1.1 8.2c.7 4.4 1.5 8.7 1.8 9.5.4 1.1 4 1.4 18.4 1.4 17.7 0 17.9 0 18.4-2.3.5-2.4 2.5-14.8 2.5-15.9 0-.4 2.3-2 5.2-3.4 2.9-1.5 6.9-3.8 8.9-5.1l3.8-2.5 7.7 3.1c4.2 1.7 8.8 3.1 10.1 3.1 3 0 6.9-4 11.8-12 3.2-5.3 3.5-6.4 3.5-13.7v-7.9l-5.8-4.4-5.8-4.5V82.4l5.8-4.5 5.7-4.4.1-8.1c0-8.1 0-8.2-4.9-15.7-7.2-11-8.5-11.4-20.7-6.7l-7.7 2.9-4.4-3c-2.4-1.7-6.3-3.9-8.7-5l-4.4-1.9-1.2-8.6c-.9-6.1-1.9-9.3-3.4-11.1-2.1-2.4-2.8-2.6-13.7-2.8-6.2-.2-12.9-.1-14.6.2m23.8 56.1c6 3.1 11.3 9.3 12.9 15 5.6 20.2-11.7 38.1-32.1 33.2-4.4-1.1-6.4-2.4-10.9-6.9-3.6-3.6-6-7-6.8-9.7-5.3-18.2 6.4-34.3 24.9-34.4 5.4 0 7.7.5 12 2.8" />
       </svg>
@@ -172,8 +193,60 @@
     </div>
   </div>
 
+  <!-- //////////////////////////////////////////////////////////////////////////////////////// -->
 
+  <div class="seccion" id="defecto">
+    <div class="subtitulo">Perfil</div>
+    <div class="subtitulo2">
+      <img src="bulletD.svg" data-dia="bulletD.svg" data-noche="bulletN.svg" alt="">Crear Perfil
+    </div>
+    <div class="ruta">
+      <img src="menu.svg" width="48" height="45" alt=""><span class="stilo">Menú → Ajustes → +Nuevo perfil (abajo)
+      </span>
+    </div>
+    <div class="texto">
+      <ul>
+        <li>Elije el perfil que desaas.</li>
+        <li> Modificalo como quieras</li>
+        <li> Nombra el Perfil.</li>
+        <li> Aplicar</li>
+      </ul>
+    </div>
+    <div class="subtitulo2">
+      <img src="bulletD.svg" data-dia="bulletD.svg" data-noche="bulletN.svg" alt="">Dejar el perfil por defecto >
+    </div>
+    <div class="ruta">
+      <img src="menu.svg" width="48" height="45" alt=""><span class="stilo">Menú → Ajustes → Ajustes de OsmAnd → Perfil
+        predeterminado gestionar
+      </span>
+    </div>
+    <div class="texto">Elige Motocicleta (o el que uses), o Último usado si quieres que recuerde el último.</div>
+  </div>
 
+  <!-- //////////////////////////////////////////////////////////////////////////////////////// -->
+
+  <div class="seccion" id="vox">
+    <div class="subtitulo">Dónde se eligen los avisos de voz (calles, cruces)</div>
+    <div class="ruta"><img src="menu.svg" width="48" height="45" alt=""><span class="stilo">Menú → Configurar perfil →
+        Ajustes de navegación → Indicaciones por voz</span></div>
+    <div class="texto">
+      <p>Toca el texto, no el interruptor. En la sección <strong>Anunciar</strong> están:</p>
+      <ul>
+        <li>Indicaciones de giros</li>
+        <li>Nombres de calles (TTS)</li>
+        <li>Número de salida</li>
+        <li>Advertencias viales</li>
+        <li>Cruces peatonales</li>
+        <li><strong>Radares de velocidad:</strong> déjalo apagado, es la base de cámaras de la app.</li>
+      </ul>
+      <p>Y más abajo, en <strong>Puntos de usuario</strong>, <strong>Favoritos cercanos</strong> (tus cámaras).</p>
+      <p class="nota">Antes de entrar a cualquiera de estos ajustes de perfil, revisa que arriba del menú diga
+        <strong>Motocicleta</strong>: en “Ver mapa” no existen los ajustes de navegación.
+      </p>
+    </div>
+  </div>
+
+  <!-- //////////////////////////////////////////////////////////////////////////////////////// -->
 
   <div class="seccion" id="perfil">
     <div class="subtitulo">Cambiar el aspecto de la aplicación</div>
@@ -196,8 +269,7 @@
     </div>
   </div>
 
-
-
+  <!-- //////////////////////////////////////////////////////////////////////////////////////// -->
 
   <div class="seccion" id="historial">
     <div class="subtitulo">Vaciar el historial</div>
@@ -216,42 +288,41 @@
     </div>
   </div>
 
+  <!-- //////////////////////////////////////////////////////////////////////////////////////// -->
 
-
-
-  <div class="seccion" id="defecto">
-    <div class="subtitulo">Dejar el perfil por defecto</div>
-    <div class="ruta"><img src="menu.svg" width="48" height="45" alt=""><span class="stilo">Menú → Ajustes → Ajustes de
-        OsmAnd → Perfil predeterminado</span></div>
+  <div class="seccion" id="mapa">
+    <div class="subtitulo">Mapas (sin internet)</div>
+    <div class="ruta"><img src="menu.svg" width="48" height="45" alt=""><span class="stilo">Menú → Mapas y recursos
+      </span></div>
     <div class="texto">
-      <p>Elige <strong>Motocicleta</strong> (o el que uses), o <strong>Último usado</strong> si quieres que recuerde el
-        último.</p>
+      Sirve para gestionar los mapas que OsmAnd guarda en tu teléfono para usarlos sin internet. Desde ahí puedes:
+      <ol>
+        <li><strong>Descargar mapas</strong>, de países o regiones, o solo los que necesites.
+        </li>
+        <li>Ver los mapas instalados, <strong>cuánto ocupan y cuándo se actualizaron.</strong>.</li>
+        <li>Para borrar solo algunos, marca las casillas y toca <strong>Eliminar</strong>.</li>
+        <li>Actualizar o borrar mapas para liberar espacio.</li>
+        <li>Gestionar otros recursos, como mapas de relieve, de satélite o de ciclismo, y archivos GPX o rutas que hayas
+          importado.</li>
+      </ol>
+      <p class="nota">Ideal para viajs sin datos</p>
     </div>
   </div>
 
+  <!-- //////////////////////////////////////////////////////////////////////////////////////// -->
 
-
-
-  <div class="seccion" id="vox">
-    <div class="subtitulo">Dónde se eligen los avisos de voz (calles, cruces)</div>
-    <div class="ruta"><img src="menu.svg" width="48" height="45" alt=""><span class="stilo">Menú → Configurar perfil →
-        Ajustes de navegación → Indicaciones por voz</span></div>
+  <div class="seccion" id="apagar">
+    <div class="subtitulo">Apagar iconos de perfiles sobrantes</div>
+    <div class="ruta"><img src="menu.svg" width="48" height="45" alt=""><span class="stilo">Menú → Ajustes
+      </span></div>
     <div class="texto">
-      <p>Toca el texto, no el interruptor. En la sección <strong>Anunciar</strong> están:</p>
-      <ul>
-        <li>Indicaciones de giros</li>
-        <li>Nombres de calles (TTS)</li>
-        <li>Número de salida</li>
-        <li>Advertencias viales</li>
-        <li>Cruces peatonales</li>
-        <li><strong>Radares de velocidad:</strong> déjalo apagado, es la base de cámaras de la app.</li>
-      </ul>
-      <p>Y más abajo, en <strong>Puntos de usuario</strong>, <strong>Favoritos cercanos</strong> (tus cámaras).</p>
-      <p class="nota">Antes de entrar a cualquiera de estos ajustes de perfil, revisa que arriba del menú diga
-        <strong>Motocicleta</strong>: en “Ver mapa” no existen los ajustes de navegación.
-      </p>
+      Para dejar de ver todos los perfiles apagar uno por uno.
+
+
     </div>
   </div>
+  <!-- //////////////////////////////////////////////////////////////////////////////////////// -->
+
 
 </body>
 
